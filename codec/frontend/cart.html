@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping Cart</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; margin: 0; }
+    header { background: #333; color: white; padding: 15px; text-align: center; }
+    h1 { margin: 0; }
+    .cart { max-width: 600px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 10px; }
+    .item { display: flex; justify-content: space-between; margin-bottom: 10px; }
+    .item span { font-size: 16px; }
+    .total { font-weight: bold; font-size: 18px; margin-top: 20px; text-align: right; }
+    button { background: red; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛒 Your Cart</h1>
+    <a href="index.html" style="color:white;">Back to Store</a>
+  </header>
+
+  <div class="cart" id="cart"></div>
+
+  <script>
+    function loadCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const cartDiv = document.getElementById("cart");
+      cartDiv.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartDiv.innerHTML = "<p>Your cart is empty</p>";
+        return;
+      }
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price;
+        cartDiv.innerHTML += `
+          <div class="item">
+            <span>${item.name} - ₹${item.price}</span>
+            <button onclick="removeFromCart(${index})">Remove</button>
+          </div>
+        `;
+      });
+
+      cartDiv.innerHTML += `<div class="total">Total: ₹${total}</div>`;
+    }
+
+    function removeFromCart(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+    }
+
+    loadCart();
+  </script>
+</body>
+</html>
